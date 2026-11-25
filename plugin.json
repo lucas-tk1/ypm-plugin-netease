@@ -1,0 +1,39 @@
+{
+  "id": "lucas-tk1.netease",
+  "name": "网易云音乐",
+  "version": "0.1.0",
+  "author": "lucas-tk1",
+  "description": "播放网易云音乐的歌曲和歌单",
+  "minAppVersion": "3.0.0",
+  "repository": "https://github.com/lucas-tk1/ypm-plugin-netease",
+  "main": "index.js",
+  "icon": "icon.png",
+  "playback": "stream",
+  "permissions": {
+    "network": ["music.163.com", "interfacepc.music.163.com"]
+  },
+  "settings": [
+    {
+      "key": "quality",
+      "label": "音质",
+      "type": "select",
+      "help": "自动：按账号权限用最高音质，最高 320k",
+      "options": [
+        { "value": "", "label": "自动" },
+        { "value": "standard", "label": "标准 128k" },
+        { "value": "higher", "label": "较高 192k" },
+        { "value": "exhigh", "label": "极高 320k" },
+        { "value": "lossless", "label": "无损 FLAC" },
+        { "value": "hires", "label": "Hi-Res" }
+      ]
+    },
+    {
+      "key": "showComments",
+      "label": "显示歌曲评论",
+      "type": "boolean",
+      "default": "true",
+      "op": "comments"
+    }
+  ],
+  "navigation": [{ "builtin": "home" }, { "builtin": "liked" }, { "builtin": "savedAlbums" }]
+}
