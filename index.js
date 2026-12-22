@@ -941,6 +941,12 @@ export async function saveAlbum({ id, on }) {
   await eapi(`/api/album/${on ? "sub" : "unsub"}`, { id });
 }
 
+export async function followedArtists({ offset = 0, limit = PAGE } = {}) {
+  if (!me()) return { artists: [], more: false };
+  const r = await sublist("/api/artist/sublist", offset, limit);
+  return { artists: (r.data || []).map((a) => ({ ...toArtist(a), following: true })), more: !!r.hasMore };
+}
+
 export async function followArtist({ id, on }) {
   requireAccount();
   await web(`/api/artist/${on ? "sub" : "unsub"}`, { artistId: id, artistIds: `[${id}]` }, "POST");
@@ -960,10 +966,8 @@ export async function library({ kind, offset = 0 }) {
     const r = await sublist("/api/album/sublist", offset, 100);
     return { albums: (r.data || []).map((a) => ({ ...toAlbum(a), saved: true })), more: !!r.hasMore };
   }
-  if (kind === "artists") {
-    const r = await sublist("/api/artist/sublist", offset, 100);
-    return { artists: (r.data || []).map((a) => ({ ...toArtist(a), following: true })), more: !!r.hasMore };
-  }
+  // Hosts before 3.2 request followed artists through library.
+  if (kind === "artists") return followedArtists({ offset, limit: 100 });
   if (kind === "playlists") {
     return { playlists: offset ? [] : await playlists(), more: false };
   }
